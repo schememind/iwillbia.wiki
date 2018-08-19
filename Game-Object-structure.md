@@ -1,4 +1,4 @@
-This article provides an example of a single visual representation of a word. For a process of game object creation see article about the [editor tool](https://github.com/irrollforwardable/iwillbia/wiki/Game-Object-editor).
+_This article provides an example of a single visual representation of a word. For a process of game object creation see article about the [editor tool](https://github.com/irrollforwardable/iwillbia/wiki/Game-Object-editor)._
 
 Visual representation of words "sheriff" and "sheriffs" is:
 ```
