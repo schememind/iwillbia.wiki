@@ -13,6 +13,7 @@ __/====\__                           __/====\__
  _//  \\_                             _//  \\_
 ```
 ## Database tables
+Detailed description of database architecture can be found [here](https://github.com/irrollforwardable/iwillbia/wiki/Database-architecture).
 ```
 words
 
