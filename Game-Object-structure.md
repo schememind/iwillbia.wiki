@@ -24,6 +24,7 @@ id    name        language_id    immediate_changes_id    command_1_action_id    
 ```
 ```
 lines
+(Line with id=12 is where bullets are shot from - pay attention to right_is_for_shooting and left_is_for_shooting values)
 
 id    word_map_id    right_text             right_x_offset    right_is_for_shooting    left_text              left_x_offset    left_is_for_shooting    y_offset
 --    -----------    ----------             --------------    ---------------------    ---------              -------------    --------------------    --------
