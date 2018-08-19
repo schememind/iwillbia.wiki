@@ -1,4 +1,3 @@
-# Example
 Visual representation of words "sheriff" and "sheriffs" is:
 ```
 LOOKING RIGHT:             LOOKING LEFT:
@@ -13,6 +12,7 @@ __/====\__                           __/====\__
    //\\                                 //\\
  _//  \\_                             _//  \\_
 ```
+## Database tables
 ```
 words
 
@@ -78,3 +78,5 @@ id    name            description
 5     'do_collect'    'Collect word to inventory'
 1     'do_uncollect'  'Throw word away from inventory and place it under game object'
 ```
+## Python
+TODO
