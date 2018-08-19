@@ -1,0 +1,80 @@
+# Example
+Visual representation of words "sheriff" and "sheriffs" is:
+```
+LOOKING RIGHT:             LOOKING LEFT:
+    __                                   __
+   /  \                                 /  \
+__/====\__                           __/====\__
+  |o  o|                               |o  o|
+  \ __ /                               \ __ /
+   \__/   _________         _________   \__/
+   /*|\__|  _______|       |_______  |__/|*\
+  | ||.  |_|'                     '|_|  .|| |
+   //\\                                 //\\
+ _//  \\_                             _//  \\_
+```
+```
+words
+
+id    name        language_id    immediate_changes_id    command_1_action_id    command_2_action_id   command_3_action_id 
+---   ----        -----------    --------------------    -------------------    -------------------   -------------------
+3     'sheriff'   1              9                       4                      5                     1
+4     'sheriffs'  1              9                       4                      5                     1
+```
+```
+lines
+
+id    word_map_id    right_text             right_x_offset    right_is_for_shooting    left_text              left_x_offset    left_is_for_shooting    y_offset
+--    -----------    ----------             --------------    ---------------------    ---------              -------------    --------------------    --------
+6     2              '__'                   4                 0                        '__'                   14               0                       0
+7     2              '/  \'                 3                 0                        '/  \'                 13               0                       1
+8     2              '__/====\__'           0                 0                        '__/====\__'           10               0                       2
+9     2              '|o  o|'               2                 0                        '|o  o|'               12               0                       3
+10    2              '\ __ /'               2                 0                        '\ __ /'               12               0                       4
+11    2              '\__/   _________'     3                 0                        '_________   \__/'     1                0                       5
+12    2              '/*|\__|  _______|'    3                 1                        '|_______  |__/|*\'    0                1                       6
+13    2              '| ||.  |_|''          2                 0                        ''|_|  .|| |'          7                0                       7
+14    2              '//\\'                 3                 0                        '//\\'                 13               0                       8
+15    2              '_//  \\_'             1                 0                        '_//  \\_'             11               0                       9
+```
+```
+word_lines_map
+(Both words "sheriff" (3) and "sheriffs" (4) are pointing to the same collection of lines(2))
+
+word_id    lines_id
+-------    --------
+3          2
+4          2
+```
+```
+changes
+(Pay attention to absolute value of bullets in change with id 9)
+
+id    comments                                                      health    is_health_absolute    x_energy    is_x_energy_absolute    y_energy    is_y_energy_absolute    jump_power    is_jump_power_absolute    capacity    is_capacity_absolute    bullets    is_bullets_absolute    coins    is_coins_absolute
+--    --------                                                      ------    ------------------    --------    --------------------    --------    --------------------    ----------    ----------------------    --------    --------------------    -------    -------------------    -----    -----------------
+2     'Remove one bullet'                                           0         0                     0           0                       0           0                       0             0                         0           0                       -1         0                      0        0
+3     'Decrease health by 30'                                       -30       0                     0           0                       0           0                       0             0                         0           0                       0          0                      0        0
+6     'No changes (all zeros)'                                      0         0                     0           0                       0           0                       0             0                         0           0                       0          0                      0        0
+7     'Decrease capacity by one (collect word to inventory)'        0         0                     0           0                       0           0                       0             0                         -1          0                       0          0                      0        0
+8     'Increase capacity by one (uncollect word from inventory)'    0         0                     0           0                       0           0                       0             0                         1           0                       0          0                      0        0
+9     'Set bullets as 16 and increase capacity by 4'                0         0                     0           0                       0           0                       0             0                         4           0                       16         1                      0        0
+```
+```
+actions
+
+id    title           self_changes_id    subject_changes_id    function_id
+--    -----           ---------------    ------------------    -----------
+4     'Collect'       7                  6                     4
+5     'Throw away'    8                  6                     5
+1     'Shoot'         2                  3                     1
+```
+```
+functions
+(Values in 'name' column precisely match Python function names inside "functions.py" module)
+
+id    name            description
+--    ----            -----------
+4     'do_shoot'      'Shoot a bullet from each "for_shooting" line of game object'
+5     'do_collect'    'Collect word to inventory'
+1     'do_uncollect'  'Throw word away from inventory and place it under game object'
+```
