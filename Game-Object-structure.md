@@ -86,9 +86,9 @@ id    name            description
 Logic of functions that are assigned to actions of a game object is written in Python inside `functions.py` module:
 
 Each function must have the following parameters:
-* `game_object` - an object that executes an action which the function is assigned to
-* `self_changes` - Changes object representing collection of modifications done to game object's attributes. Game object is the one that executes an action which the function is assigned to.
-* `subject_changes` - Changes object representing collection of modifications done to game object's attributes. These changes are meant to be applied to other game objects, that are affected by executioner's action.
+* `game_object` - `GameObject` instance that executes an action which the function is assigned to
+* `self_changes` - `Changes` instance representing collection of modifications done to game object's attributes. Game object is the one that executes an action which the function is assigned to. Referenced inside `actions.self_changes_id` column in the database.
+* `subject_changes` - `Changes` instance representing collection of modifications done to game object's attributes. These changes are meant to be applied to other game objects, that are affected by executioner's action. Referenced inside `actions.subject_changes_id` column in the database.
 
 The whole game and all its resources can be accessed via `game_object.gameplay` (as seen in `do_shoot` function below).
 
