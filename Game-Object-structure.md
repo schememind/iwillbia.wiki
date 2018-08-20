@@ -14,7 +14,7 @@ __/====\__                           __/====\__
    //\\                                 //\\
  _//  \\_                             _//  \\_
 ```
-## Database tables
+## Database tables (data side)
 Detailed description of database architecture can be found [here](https://github.com/irrollforwardable/iwillbia/wiki/Database-architecture).
 ```
 words
@@ -78,9 +78,44 @@ functions
 
 id    name            description
 --    ----            -----------
-4     'do_shoot'      'Shoot a bullet from each "for_shooting" line of game object'
-5     'do_collect'    'Collect word to inventory'
-1     'do_uncollect'  'Throw word away from inventory and place it under game object'
+4     'do_collect'    'Collect word to inventory'
+5     'do_uncollect'  'Throw word away from inventory and place it under game object'
+1     'do_shoot'      'Shoot a bullet from each "for_shooting" line of game object'
 ```
-## Python
-TODO
+## Python (logic side)
+Logic of functions that are assigned to actions of a game object is written in Python inside `functions.py` module:
+
+Each function must have the following parameters:
+* `game_object` - an object that executes an action which the function is assigned to
+* `self_changes` - Changes object representing collection of modifications done to game object's attributes. Game object is the one that executes an action which the function is assigned to.
+* `subject_changes` - Changes object representing collection of modifications done to game object's attributes. These changes are meant to be applied to other game objects, that are affected by executioner's action.
+
+The whole game and all its resources can be accessed via `game_object.gameplay` (as seen in `do_shoot` function below).
+
+```python
+# Function with id=4 in the 'functions' table of the database
+def do_collect(game_object, self_changes, subject_changes):
+    if self_changes.can_apply_capacity_change_to_object(game_object):
+        game_object.collect_word_under()
+        game_object.apply_changes(self_changes)
+```
+
+```python
+# Function with id=5 in the 'functions' table of the database
+def do_uncollect(game_object, self_changes, subject_changes):
+    if self_changes.can_apply_capacity_change_to_object(game_object):
+        game_object.drop_word_from_inventory()
+        game_object.apply_changes(self_changes)
+```
+
+```python
+# Function with id=1 in the 'functions' table of the database
+def do_shoot(game_object, self_changes, subject_changes):
+    for line in game_object.lines:
+        if line.directional_line.is_for_shooting[game_object.direction]:
+            if self_changes.can_apply_bullets_change_to_object(game_object):
+                bullet = game_object.gameplay.bullets_pool.fetch_single_available()
+                if bullet:
+                    bullet.start_shot(shooting_line=line, subject_changes=subject_changes)
+                    game_object.apply_changes(self_changes)
+```
