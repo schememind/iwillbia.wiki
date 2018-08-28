@@ -104,9 +104,9 @@ AND lang.name = 'English'
 AND w.name = 'sheriff'
 ORDER BY l.y_offset
 
-# TODO: List of words using specific actions
+-- TODO: List of words using specific actions
 
-# TODO: List of words using specific changes
+-- TODO: List of words using specific changes
 
-# TODO: List of words using specific functions
+-- TODO: List of words using specific functions
 ```
